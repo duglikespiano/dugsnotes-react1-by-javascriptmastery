@@ -31,6 +31,8 @@ export const ContextProvider = ({ children }) => {
 	const handleClick = (clicked) => {
 		setIsClicked({ ...initialState, [clicked]: true });
 	};
+
+	const closePopups = () => setIsClicked(initialState);
 	return (
 		<StateContext.Provider
 			value={{
@@ -39,6 +41,7 @@ export const ContextProvider = ({ children }) => {
 				isClicked,
 				setIsClicked,
 				handleClick,
+				closePopups,
 				screenSize,
 				setScreenSize,
 				currentColor,

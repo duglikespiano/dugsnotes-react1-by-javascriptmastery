@@ -1,9 +1,11 @@
 import React from 'react';
-import { BsCurrencyDollar } from 'react-icons/bs';
 import { GoDotFill } from 'react-icons/go';
-import { Stacked, Pie, Button, SparkLine } from '../components';
-import { earningData, SparklineAreaData, ecomPieChartData } from '../data/dummy';
+import { Stacked, Button, SparkLine } from '../components';
+import { earningData, SparklineAreaData } from '../data/dummy';
 import { useStateContext } from '../contexts/ContextProvider';
+
+// Full class names so Tailwind can detect them at build time.
+const percentageColorClasses = { 'red-600': 'text-red-600', 'green-600': 'text-green-600' };
 
 export default function ECommerce() {
 	const { currentColor } = useStateContext();
@@ -32,8 +34,8 @@ export default function ECommerce() {
 								{item.icon}
 							</button>
 							<p className="mt-3">
-								<span className="text-xg font-semibold">{item.amount}</span>
-								<span className={`text-sm text-${item.pcColor} ml-2`}>{item.percentage}</span>
+								<span className="text-lg font-semibold">{item.amount}</span>
+								<span className={`text-sm ${percentageColorClasses[item.pcColor] || ''} ml-2`}>{item.percentage}</span>
 							</p>
 							<p className="text-sm text-gray-400 mt-1">{item.title}</p>
 						</div>

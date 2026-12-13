@@ -16,21 +16,16 @@ import { financialChartData, FinancialPrimaryXAxis, FinancialPrimaryYAxis } from
 import { useStateContext } from '../../contexts/ContextProvider';
 import { Header } from '../../components';
 
-const date1 = new Date('2017, 1, 1');
+// Month is 0-based: this is 1 January 2017.
+const date1 = new Date(2017, 0, 1);
 
-function filterValue(value) {
-	if (value.x >= date1) {
-		// eslint-disable-next-line no-sequences
-		return value.x, value.high, value.low;
-	}
-}
-const returnValue = financialChartData.filter(filterValue);
+const returnValue = financialChartData.filter((value) => value.x >= date1);
 
 export default function Financial() {
 	const { currentMode } = useStateContext();
 	return (
 		<div className="m-4 md:m-10 mt-24 p-10 bg-white dark:bg-secondary-dark-bg rounded-3xl">
-			<Header category="Financial" title="AAPLE Historical" />
+			<Header category="Financial" title="AAPL Historical" />
 			<div className="w-full">
 				<ChartComponent
 					id="charts"

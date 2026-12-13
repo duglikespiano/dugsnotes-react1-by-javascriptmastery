@@ -19,6 +19,8 @@ export default class SparkLine extends React.PureComponent {
 				type={type}
 				tooltipSettings={{
 					visible: true,
+					// Syncfusion tooltip placeholders, not a JS template string.
+					// eslint-disable-next-line no-template-curly-in-string
 					format: '${x} : data ${y}',
 					trackLineSettings: {
 						visible: true,

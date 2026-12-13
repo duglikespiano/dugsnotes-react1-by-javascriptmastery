@@ -24,7 +24,7 @@ export default function Pyramid() {
 			<div className="w-full">
 				<AccumulationChartComponent
 					id="pyramid-chart"
-					legendSettings={{ background: 'white' }}
+					legendSettings={{ textStyle: { color: currentMode === 'Dark' ? '#fff' : '#33373E' } }}
 					tooltip={{ enable: true }}
 					background={currentMode === 'Dark' ? '#33373E' : '#fff'}
 				>

@@ -18,7 +18,7 @@ const Doughnut = ({ id, data, legendVisiblity, height }) => {
 	return (
 		<AccumulationChartComponent
 			id={id}
-			legendSettings={{ visible: legendVisiblity, background: 'white' }}
+			legendSettings={{ visible: legendVisiblity, textStyle: { color: currentMode === 'Dark' ? '#fff' : '#33373E' } }}
 			height={height}
 			background={currentMode === 'Dark' ? '#33373E' : '#fff'}
 			tooltip={{ enable: true }}

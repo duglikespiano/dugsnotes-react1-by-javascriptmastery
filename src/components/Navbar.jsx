@@ -26,23 +26,20 @@ function NavButton({ title, customFunc, icon, color, dotColor }) {
 }
 
 export default function Navbar() {
-	const { activeMenu, setActiveMenu, isClicked, setIsClicked, handleClick, screenSize, setScreenSize, currentColor } =
-		useStateContext();
+	const { setActiveMenu, isClicked, handleClick, screenSize, setScreenSize, currentColor } = useStateContext();
 
 	useEffect(() => {
 		const handleResize = () => setScreenSize(window.innerWidth);
 		window.addEventListener('resize', handleResize);
 		handleResize();
 		return () => window.removeEventListener('resize', handleResize);
-	}, []);
+	}, [setScreenSize]);
 
 	useEffect(() => {
-		if (screenSize <= 900) {
-			setActiveMenu(false);
-		} else {
-			setActiveMenu(true);
-		}
-	}, [screenSize]);
+		// screenSize is undefined until the first resize handler run; don't act on it yet.
+		if (screenSize === undefined) return;
+		setActiveMenu(screenSize > 900);
+	}, [screenSize, setActiveMenu]);
 
 	return (
 		<div className="flex justify-between p-2 md:mx-6 relative">
@@ -71,10 +68,18 @@ export default function Navbar() {
 				/>
 				<TooltipComponent content="Profile" position="BottomCenter">
 					<div
+						role="button"
+						tabIndex={0}
 						className="flex items-center gap-2 cursor-pointer p-1 hover:bg-light-gray rounded-lg"
 						onClick={() => handleClick('userProfile')}
+						onKeyDown={(e) => {
+							if (e.key === 'Enter' || e.key === ' ') {
+								e.preventDefault();
+								handleClick('userProfile');
+							}
+						}}
 					>
-						<img src={avatar} className="rounded-full w-8 h-8 " />
+						<img src={avatar} alt="user-profile" className="rounded-full w-8 h-8 " />
 						<p>
 							<span className="text-gray-400 text-14">Hi, </span>{' '}
 							<span className="text-gray-400 font-bold ml-1 text-14">Micheal</span>

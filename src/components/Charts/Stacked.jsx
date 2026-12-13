@@ -11,8 +11,10 @@ import {
 } from '@syncfusion/ej2-react-charts';
 
 import { stackedCustomSeries, stackedPrimaryXAxis, stackedPrimaryYAxis } from '../../data/dummy';
+import { useStateContext } from '../../contexts/ContextProvider';
 
 export default function Stacked({ width, height }) {
+	const { currentMode } = useStateContext();
 	return (
 		<ChartComponent
 			width={width}
@@ -22,7 +24,8 @@ export default function Stacked({ width, height }) {
 			primaryYAxis={stackedPrimaryYAxis}
 			chartArea={{ border: { width: 0 } }}
 			tooltip={{ enable: true }}
-			legendSettings={{ background: 'white' }}
+			background={currentMode === 'Dark' ? '#33373E' : '#fff'}
+			legendSettings={{ textStyle: { color: currentMode === 'Dark' ? '#fff' : '#33373E' } }}
 		>
 			<Inject services={[StackingColumnSeries, Category, Legend, Tooltip]} />
 			<SeriesCollectionDirective>
